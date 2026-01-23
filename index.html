@@ -56,6 +56,7 @@
         position: relative;
         z-index: 1;
         animation: float-in 700ms ease-out both;
+        will-change: transform;
       }
       h1 {
         margin: 0 0 10px;
@@ -88,6 +89,7 @@
         border-radius: 50%;
         background: var(--accent-2);
         box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.2);
+        will-change: transform;
       }
       @keyframes float-in {
         from {
@@ -110,5 +112,30 @@
       <h1>Hello, <span class="accent">World!</span></h1>
       <p>Welcome to the landing page. Simple, bold, and ready to build.</p>
     </main>
+    <script>
+      const card = document.querySelector(".card");
+      const dots = document.querySelectorAll(".dot");
+      let startTime = null;
+
+      const animate = (timestamp) => {
+        if (!startTime) startTime = timestamp;
+        const elapsed = (timestamp - startTime) / 1000;
+        const drift = Math.sin(elapsed * 1.2) * 6;
+        const tilt = Math.sin(elapsed * 0.7) * 1.5;
+
+        if (card) {
+          card.style.transform = `translateY(${drift}px) rotate(${tilt}deg)`;
+        }
+
+        dots.forEach((dot, index) => {
+          const pulse = 1 + Math.sin(elapsed * 2 + index) * 0.15;
+          dot.style.transform = `scale(${pulse})`;
+        });
+
+        requestAnimationFrame(animate);
+      };
+
+      requestAnimationFrame(animate);
+    </script>
   </body>
 </html>
